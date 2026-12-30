@@ -8,7 +8,6 @@ AI-powered resume parser for Digital Employment Exchange of Telangana (DEET).
 
 ```bash
 pip install -r requirements.txt
-python -m spacy download en_core_web_sm
 ```
 
 **Note:** For PDF processing, you'll also need Poppler:
@@ -31,7 +30,7 @@ streamlit run app.py
 
 - **Resume Upload**: Support for PDF, JPG, PNG formats
 - **OCR Processing**: Tesseract-based text extraction with image preprocessing
-- **NLP Extraction**: spaCy-powered entity extraction (name, email, phone, skills, education, experience)
+- **NLP Extraction**: Rule-based extraction with regular expressions and skill lists (name, email, phone, skills, education, experience)
 - **Fraud Detection**: Validates phone, email, checks for suspicious keywords
 - **Health Score**: Calculates resume completeness (0-100)
 - **Editable Preview**: All extracted fields can be corrected
@@ -46,7 +45,7 @@ DEET-Smart-Registration/
 ├── app.py                      # Main Streamlit application
 ├── backend/
 │   ├── ocr_engine.py           # PDF/image to text conversion
-│   ├── nlp_extractor.py        # spaCy + regex extraction
+│   ├── nlp_extractor.py        # Rule-based (regex) extraction
 │   ├── fraud_detector.py       # Fraud detection logic
 │   ├── health_scorer.py       # Resume health scoring
 │   ├── voice_handler.py       # Voice input processing
@@ -74,7 +73,7 @@ Navigate to the "Evaluate" tab to run accuracy tests on sample resumes.
 
 - **Frontend**: Streamlit
 - **OCR**: pytesseract, pdf2image, Pillow
-- **NLP**: spaCy (en_core_web_sm)
+- **NLP**: regular expressions and keyword rules
 - **Speech**: SpeechRecognition (optional)
 - **Data**: Python dataclasses
 
